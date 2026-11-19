@@ -40,12 +40,22 @@ const factory = async (trifid) => {
         const method = request.method
         const requestOptions = {
           method,
+          signal: request.signal,
           headers
         }
         if (method === 'POST') {
           requestOptions.body = body
         }
-        const req = await fetch(instanceQueryUrl, requestOptions)
+        let req
+        try {
+          req = await fetch(instanceQueryUrl, requestOptions)
+        } catch (error) {
+          if (request.signal?.aborted) {
+            reply.hijack()
+            return
+          }
+          throw error
+        }
         // Forward headers from sparql-proxy response, excluding compression-related headers.
         // We request with Accept-Encoding: identity, so there should be no Content-Encoding,
         // but we filter it out just in case to prevent mismatches.
