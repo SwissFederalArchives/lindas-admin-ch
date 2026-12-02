@@ -30,7 +30,8 @@ jobs:
 
       - name: Create Release Pull Request
         id: changesets
-        uses: changesets/action@v2
+        # Action v1 supports our Changesets CLI v2; upgrade them together.
+        uses: changesets/action@v1
         with:
           title: "Version Packages"
           commit: "chore: version packages"
