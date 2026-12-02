@@ -40,7 +40,7 @@ const factory = async (trifid) => {
         const method = request.method
         const requestOptions = {
           method,
-          signal: request.signal,
+          signal: request.trifidSignal,
           headers
         }
         if (method === 'POST') {
@@ -50,7 +50,7 @@ const factory = async (trifid) => {
         try {
           req = await fetch(instanceQueryUrl, requestOptions)
         } catch (error) {
-          if (request.signal?.aborted) {
+          if (request.trifidSignal?.aborted) {
             reply.hijack()
             return
           }
