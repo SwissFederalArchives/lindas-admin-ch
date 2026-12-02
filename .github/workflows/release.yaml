@@ -30,16 +30,16 @@ jobs:
 
       - name: Create Release Pull Request
         id: changesets
-        # Action v1 supports our Changesets CLI v2; upgrade them together.
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          title: "Version Packages"
-          commit: "chore: version packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pr-title: "Version Packages"
+          commit-message: "chore: version packages"
+          version-script: npm run version:packages
+          push-with-git-cli: true
 
       - name: Create version tag
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs['has-changesets'] == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
