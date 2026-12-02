@@ -1,5 +1,22 @@
 # lindas.admin.ch
 
+## 0.17.7
+
+### Patch Changes
+
+- eece7cf: Forward the Trifid request cancellation signal to the internal SPARQL request and finish aborted requests without leaving forwarding work running (#230).
+  
+  Use the namespaced `request.trifidSignal` supplied by core so Fastify’s native read-only `request.signal` remains untouched.
+  
+  Require released core ^7.1.7, entity renderer ^7.1.4 and SPARQL proxy ^7.1.3, and lock their runtime dependencies, to deliver the complete cancellation fix.
+- 462b810: Apply compatible security patches to transitive dependencies: @grpc/grpc-js 1.14.7, nanoid 3.3.20, picomatch 2.3.2, yaml 2.8.4, and uuid 13.0.2. These address malformed-input crashes, denial-of-service risks, and missing buffer bounds checks while preserving the existing LINDAS library versions and UUID 9 dependency.
+- 6e74f14: Update the transitive development dependency brace-expansion from 1.1.12 to 1.1.22 for bounded brace expansion and denial-of-service fixes in the linting toolchain.
+- 699d57d: Update the transitive cross-spawn dependency from 7.0.6 to 7.1.2 for Windows command and argument escaping fixes and corrected batch file path resolution.
+- f20933d: Update the transitive @isaacs/brace-expansion dependency from 5.0.0 to 5.0.1 to limit expansion output and address denial-of-service risks in glob matching.
+- ca5c938: Update the transitive lodash-es dependency from 4.17.22 to 4.18.1 for prototype traversal and template import validation fixes, including corrected modular template and fromPairs builds.
+- e491d6f: Update the transitive source-map-js dependency from 1.2.1 to 1.3.0 for source map handling fixes and ignoreList support.
+- 2949672: Upgrade Changesets CLI to v3 and migrate release workflow inputs and outputs for compatibility with Changesets action v2.
+
 ## 0.17.6
 
 ### Patch Changes
