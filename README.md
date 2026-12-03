@@ -16,6 +16,20 @@ docker build -t lindas-admin-ch .
 docker run --rm -p 8080:8080 lindas-admin-ch
 ```
 
+## Collection pagination
+
+The RDF collection model and page size are configured once in
+`globals.collectionPagination` in [config.yaml](config.yaml). Every entity renderer,
+including namespace-specific renderers supplied by GitOps, inherits this rule.
+An individual renderer can override `collectionPagination.pageSize` or set
+`collectionPagination: false` to retain ordinary rendering. Pagination applies to
+HTML overviews; complete RDF downloads remain available.
+
+This requires the Trifid collection-pagination release. Publish the core and entity
+renderer packages first, then update the app dependencies and lockfile before
+building its image. Changing the pagination settings afterward only requires a
+configuration change and application restart.
+
 ## Anatonomy of Website
 
 ### Simple changes
