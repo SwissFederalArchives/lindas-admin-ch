@@ -15,6 +15,11 @@ server:
     logger: true
 
 globals:
+  # Applied to every entity renderer, including GitOps namespace instances.
+  collectionPagination:
+    type: https://cube.link/ObservationSet
+    membershipPredicate: https://cube.link/observation
+    pageSize: 100
   datasetBaseUrl: env:DATASET_BASE_URL
   endpoints:
     default:
