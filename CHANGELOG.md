@@ -1,5 +1,15 @@
 # lindas.admin.ch
 
+## 0.17.8
+
+### Patch Changes
+
+- 2a78a0b: Configure the cube.link collection type, observation membership predicate and
+  page size once in globals so pagination applies to every namespace renderer.
+  Use Trifid core 7.1.8 and entity renderer 7.1.5 to enable collection pagination
+  and streamed N-Triples exports.
+- c18d43c: Update development-only AJV 6 dependencies to 6.15.0 and minimatch 3 dependencies to 3.1.5 to address validation and glob-matching security issues in the ESLint toolchain.
+
 ## 0.17.7
 
 ### Patch Changes
