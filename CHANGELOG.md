@@ -1,5 +1,11 @@
 # lindas.admin.ch
 
+## 0.17.11
+
+### Patch Changes
+
+- fe017e2: Avoid sanitization warnings for the expected default query cache tag and omit query parameters from sanitization warning URLs.
+
 ## 0.17.10
 
 ### Patch Changes
