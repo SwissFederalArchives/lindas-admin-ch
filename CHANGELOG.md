@@ -1,5 +1,12 @@
 # lindas.admin.ch
 
+## 0.17.10
+
+### Patch Changes
+
+- ad24dad: Update the entity renderer to 7.2.1 so TEST preview label lookups preserve linked
+  resources from other namespaces and correctly handle IRI fragments.
+
 ## 0.17.9
 
 ### Patch Changes
