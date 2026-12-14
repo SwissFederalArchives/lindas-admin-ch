@@ -9,12 +9,23 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: swissfederalarchives/lindas-admin-ch
 
 jobs:
+  validate:
+    uses: ./.github/workflows/ci.yaml
+
   build:
+    needs: validate
     runs-on: ubuntu-latest
 
     permissions:
