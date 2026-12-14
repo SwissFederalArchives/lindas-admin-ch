@@ -121,6 +121,13 @@
     margin-left: 4px;
 }
 
+.entity-body .language-fallback {
+    background-color: var(--language-fallback-background, #fff4ce);
+    color: var(--language-fallback-color, #664d03);
+    border-radius: 2px;
+    padding: 0 3px;
+}
+
 .entity-body .datatype {
     color: var(--color-text-on-secondary);
     font-size: 0.5rem;
