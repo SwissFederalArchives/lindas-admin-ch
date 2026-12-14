@@ -174,7 +174,7 @@ jobs:
     name: E2E Tests (TEST)
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
@@ -182,6 +182,8 @@ jobs:
 
       - name: Set up Hurl
         uses: gacts/install-hurl@v1
+        with:
+          version: '8.1.0'
 
       - name: Wait for Flux to deploy
         run: sleep 180

@@ -15,7 +15,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       ENVIRONMENT: ${{ inputs.environment }}
@@ -30,6 +30,8 @@ jobs:
 
       - name: Set up Hurl
         uses: gacts/install-hurl@v1
+        with:
+          version: '8.1.0'
 
       - name: Run E2E Tests
         run: |
