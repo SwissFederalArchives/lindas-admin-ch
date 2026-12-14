@@ -1,5 +1,21 @@
 # lindas.admin.ch
 
+## 0.17.9
+
+### Patch Changes
+
+- 71ddb58: Configure shared literal formatting for dates, numbers and booleans, monospace
+  schema.org identifiers, and explicit cube:Undefined display across namespace
+  renderers using the released renderer and shared component. Geometry and RDF
+  data changes are excluded.
+- fd5b8c6: Style resource-label language fallback badges emitted by the shared RDF entity
+  component. Technical-mode mismatches use a subtle, themeable amber highlight.
+- 2c93776: Hide technical cues on resource pages by default. Expert users can restore
+  vocabulary, datatype and language hints with `?technicalCues=true`. Resource
+  values, links and RDF exports remain unchanged.
+- f247a7b: Make resource-page descriptions wrap between words while keeping long identifiers
+  and links inside narrow layouts. Preserve text, link destinations and RDF output.
+
 ## 0.17.8
 
 ### Patch Changes
