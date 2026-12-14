@@ -7,7 +7,7 @@
   "dependencies": {
     "@lindas/trifid": "^7.1.2",
     "@lindas/trifid-core": "^7.1.9",
-    "@lindas/trifid-entity-renderer": "^7.2.0",
+    "@lindas/trifid-entity-renderer": "^7.2.1",
     "@lindas/trifid-plugin-ckan": "^7.1.2",
     "@lindas/trifid-plugin-graph-explorer": "^7.1.2",
     "@lindas/trifid-plugin-i18n": "^7.1.2",
