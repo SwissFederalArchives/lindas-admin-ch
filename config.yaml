@@ -32,6 +32,8 @@ globals:
     type: https://cube.link/ObservationSet
     membershipPredicate: https://cube.link/observation
     pageSize: 100
+  # Shared by every namespace renderer; ?technicalCues=true restores expert hints.
+  technicalCues: false
   datasetBaseUrl: env:DATASET_BASE_URL
   endpoints:
     default:
