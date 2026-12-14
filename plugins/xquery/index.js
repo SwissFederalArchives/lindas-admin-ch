@@ -70,10 +70,11 @@ const factory = async (trifid) => {
           const path = request.raw.url.split('?')[0].split('/').slice(2).join('/')
           const xkeyValue = cleanupHeaderValue(path, 'default')
 
-          if (xkeyValue !== path) {
+          // An empty suffix on /query intentionally uses the default cache tag.
+          if (path !== '' && xkeyValue !== path) {
             logger.warn({
               plugin: 'xquery',
-              requestUrl: request.raw.url,
+              requestUrl: request.raw.url.split('?')[0],
               originalPath: path,
               sanitizedValue: xkeyValue
             }, 'Sanitized xkey header value detected')
