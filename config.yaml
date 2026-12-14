@@ -15,6 +15,18 @@ server:
     logger: true
 
 globals:
+  # Literal display only; all namespace renderers inherit the same generic rules.
+  # Requires the shared component and Trifid literal-formatting releases.
+  literalFormatting:
+    timeZone: UTC
+    properties:
+      http://schema.org/identifier:
+        renderer: identifier
+      https://schema.org/identifier:
+        renderer: identifier
+    datatypes:
+      https://cube.link/Undefined:
+        renderer: missingValue
   # Applied to every entity renderer, including GitOps namespace instances.
   collectionPagination:
     type: https://cube.link/ObservationSet

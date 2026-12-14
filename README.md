@@ -16,6 +16,19 @@ docker build -t lindas-admin-ch .
 docker run --rm -p 8080:8080 lindas-admin-ch
 ```
 
+## Resource pages
+
+Resource pages hide vocabulary, language and datatype hints by default. Add
+`?technicalCues=true` to inspect those details, or `?technicalCues=false` to hide
+them explicitly. This changes presentation only; values, links and RDF exports
+remain available. The shared renderer remains configurable for other applications.
+
+`globals.literalFormatting` in [config.yaml](config.yaml) enables localised
+literal display across namespace renderers, following the selected language
+(`?lang=fr`, for example). Identifiers retain their lexical form in monospace;
+`cube:Undefined` has an explicit missing-value label. RDF values and links remain
+unchanged. Set `timeZone` explicitly to change the default UTC display of instants.
+
 ## Collection pagination
 
 The RDF collection model and page size are configured once in
@@ -25,10 +38,8 @@ An individual renderer can override `collectionPagination.pageSize` or set
 `collectionPagination: false` to retain ordinary rendering. Pagination applies to
 HTML overviews; complete RDF downloads remain available.
 
-This requires the Trifid collection-pagination release. Publish the core and entity
-renderer packages first, then update the app dependencies and lockfile before
-building its image. Changing the pagination settings afterward only requires a
-configuration change and application restart.
+Controls appear within the paginated property's values; other properties keep
+their ordinary rendering. Configuration changes require an application restart.
 
 ## Anatonomy of Website
 
