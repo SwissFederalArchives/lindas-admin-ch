@@ -1,5 +1,13 @@
 # lindas.admin.ch
 
+## 0.17.12
+
+### Patch Changes
+
+- a3204c3: Use entity renderer 7.3.0 and shared component 4.10.0 for readable language tags and
+  explicit lang-based translation selection. Keep complete RDF exports and consistent
+  fallbacks for local and fetched resource names.
+
 ## 0.17.11
 
 ### Patch Changes
