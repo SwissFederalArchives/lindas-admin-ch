@@ -9,8 +9,8 @@ import entityFactory from '@lindas/trifid-entity-renderer'
 import rdf from '@lindas/env'
 
 const root = 'http://example.test/resource'
-const graph = `<${root}> <http://schema.org/name> "Example"@en ; <http://schema.org/identifier> "42"^^<http://www.w3.org/2001/XMLSchema#integer> ; <http://schema.org/about> <http://example.test/related> .`
-const cues = body => [...body.matchAll(/class="(?:vocab|language|datatype)"/g)].length
+const graph = `<${root}> <http://schema.org/name> "Example"@en ; <http://schema.org/description> "English description"@en, "Deutsche Beschreibung"@de ; <http://schema.org/identifier> "42"^^<http://www.w3.org/2001/XMLSchema#integer> ; <http://schema.org/about> <http://example.test/related> .`
+const cues = body => [...body.matchAll(/class="(?:vocab|datatype)"/g)].length
 const links = body => [...body.matchAll(/href="([^"]*)"/g)].map(match => match[1]).sort()
 const configPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'config.yaml')
 const queryResponse = (sparql, options, host = 'example.test') => {
@@ -42,7 +42,7 @@ describe('LINDAS technical-cue defaults', () => {
     Object.assign(process.env, environment)
   })
 
-  test('ordinary HTML hides cues; URL override restores them without changing RDF or links', async () => {
+  test('ordinary HTML keeps language tags while hiding technical cues; overrides preserve RDF and links', async () => {
     const config = await loadConfig({ extends: [configPath] })
     assert.equal(config.globals.technicalCues, false)
     const calls = []
@@ -67,7 +67,16 @@ describe('LINDAS technical-cue defaults', () => {
       const explicitOff = await request('?technicalCues=false')
       const fresh = await request('')
       assert.equal(cues(ordinary.dataset), 0)
-      assert.ok(cues(expert.dataset) >= 3)
+      assert.ok(ordinary.dataset.includes('class="language"'))
+      assert.ok(ordinary.dataset.includes('English description'))
+      assert.ok(ordinary.dataset.includes('Deutsche Beschreibung'))
+      const german = await request('?lang=de')
+      assert.ok(german.dataset.includes('Deutsche Beschreibung'))
+      assert.ok(!german.dataset.includes('English description'))
+      assert.ok(german.dataset.includes('class="language"'))
+      assert.equal(cues(german.dataset), 0)
+      assert.equal(german.jsonld, ordinary.jsonld)
+      assert.ok(cues(expert.dataset) >= 2)
       assert.equal(cues(explicitOff.dataset), 0)
       assert.equal(cues(fresh.dataset), 0)
       assert.deepEqual(links(ordinary.dataset), links(expert.dataset))
